@@ -13,7 +13,7 @@ That gap is the whole problem. A hotel can confirm your booking, put "halal opti
 
 This guide is about the difference between a venue that tolerates a Muslim gathering and a venue that is genuinely built for one. It covers the practical things worth checking, the questions worth asking before you pay a deposit, and what to look for if you are bringing your own teacher, scholar or programme.
 
-It is written from a homestead in rural Norfolk that hosts small Muslim retreats, but the checklist applies anywhere in the country.
+It is written from a [Muslim retreat venue in rural Norfolk](/muslim-retreat-venues) that hosts small groups, but the checklist applies anywhere in the country.
 
 ## What a Muslim retreat venue actually needs to get right
 
