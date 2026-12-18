@@ -16,7 +16,7 @@ export const WINTER_SOLSTICE = {
   phone: "07760 885562",
   phoneHref: "tel:+447760885562",
   ticketsUrl: "https://buytickets.at/hawaamandahummingbird/2578823",
-  image: "/garden-of-the-heart-flyer.webp",
+  image: "/garden-of-the-heart-flyer.jpg",
 } as const;
 
 const divineNames = [
@@ -75,69 +75,19 @@ export function GardenOfTheHeart() {
   return (
     <article id="garden-of-the-heart" aria-labelledby="garden-of-the-heart-title" className="scroll-mt-28">
       <figure className="reveal">
-        <div className="relative aspect-[1392/752] w-full overflow-hidden rounded-sm border border-border">
-          <Image
-            src={WINTER_SOLSTICE.image}
-            alt="The Garden of the Heart: a woman in a white headscarf and red dress sits on a blanket in the garden at Home House Homestead, seen through open cottage doors"
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="(min-width: 1024px) 1024px, 100vw"
-            className="object-cover"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/5 to-black/30 md:to-black/55"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/85 via-black/40 to-transparent md:hidden"
-            aria-hidden="true"
-          />
-
-          {/* Compact caption on small screens */}
-          <figcaption className="absolute inset-x-0 bottom-0 p-4 text-center text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.85)] md:hidden">
-            <span className="block font-serif text-2xl leading-tight">The Garden of the Heart</span>
-            <span className="mt-1 block font-serif text-sm">A Winter Solstice gathering at Home House Homestead</span>
-          </figcaption>
-
-          {/* Full flyer wording on larger screens, echoing the supplied flyer */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 hidden text-center text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.8)] md:block"
-          >
-            <p className="absolute left-[4%] top-[13%] w-[15%] font-serif text-base italic leading-[1.22] lg:text-xl xl:text-2xl">
-              Open
-              <br />
-              the
-              <br />
-              door
-              <br />
-              of
-              <br />
-              your
-              <br />
-              heart
-              <br />
-              to
-              <br />
-              the
-              <br />
-              Beloved
-            </p>
-            <div className="absolute right-[4%] top-[7%] w-[56%]">
-              <p className="font-serif text-3xl leading-[1.08] lg:text-4xl xl:text-5xl">The Garden of the Heart</p>
-              <p className="mt-2 font-serif text-base font-medium lg:text-xl xl:text-2xl">A Winter Solstice gathering</p>
-              <p className="mt-1 font-serif text-sm italic lg:text-base">at</p>
-              <p className="font-serif text-base font-medium lg:text-xl xl:text-2xl">Home House Homestead</p>
-            </div>
-            <div className="absolute bottom-[7%] right-[8%] w-[44%] font-serif text-xs leading-relaxed lg:text-base xl:text-lg">
-              <p>Cozy living room with open fire</p>
-              <p>Sufi Sound Healing</p>
-              <p>Sharing circle</p>
-              <p>Homemade wholesome supper</p>
-            </div>
-          </div>
-        </div>
+        <Image
+          src={WINTER_SOLSTICE.image}
+          alt="Flyer for The Garden of the Heart, A Winter Solstice gathering at Home House Homestead. A woman in a white headscarf and red dress sits on a blanket in the garden, seen through an open door. Text reads: Open the door of your heart to the Beloved. Cozy living room with open fire, Sufi Sound Healing, Sharing circle, Homemade wholesome supper."
+          width={960}
+          height={504}
+          sizes="(min-width: 1024px) 1024px, calc(100vw - 48px)"
+          className="h-auto w-full rounded-sm border border-border"
+        />
+        <figcaption className="mt-3 flex justify-end md:hidden">
+          <a href={WINTER_SOLSTICE.image} target="_blank" rel="noreferrer" className={`${textLinkClasses} text-sm`}>
+            View full-size flyer
+          </a>
+        </figcaption>
       </figure>
 
       <header className="reveal mt-10 md:mt-12">
