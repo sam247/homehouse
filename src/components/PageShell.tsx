@@ -5,6 +5,7 @@ import { useReveal } from "@/hooks/use-reveal";
 import { AnalyticsListener } from "@/components/AnalyticsListener";
 import { CookieConsent } from "@/components/CookieConsent";
 import { loadAnalyticsIfConsented } from "@/lib/consent";
+import { gaPageView } from "@/lib/analytics/ga4";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
@@ -13,7 +14,11 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 
   // Analytics is injected only for visitors who have already accepted.
   useEffect(() => {
-    loadAnalyticsIfConsented();
+    if (loadAnalyticsIfConsented()) {
+      // Child AnalyticsListener runs before PageShell's effect, while window.gtag
+      // is still undefined, and gtag is configured with send_page_view:false.
+      gaPageView(window.location.pathname + window.location.search);
+    }
   }, []);
 
   return (

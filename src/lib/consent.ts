@@ -44,15 +44,18 @@ export function analyticsLoaded() {
   return typeof document !== "undefined" && Boolean(document.getElementById("ga4-script"));
 }
 
-/** Injects gtag.js. Safe to call repeatedly. */
-export function loadAnalytics() {
-  if (typeof window === "undefined") return;
-  if (analyticsLoaded()) return;
+/** Injects gtag.js. Safe to call repeatedly. Returns true if newly injected. */
+export function loadAnalytics(): boolean {
+  if (typeof window === "undefined") return false;
+  if (analyticsLoaded()) return false;
 
   window.dataLayer = window.dataLayer || [];
-  const gtag = function gtag(...args: unknown[]) {
-    window.dataLayer!.push(args);
-  };
+  // gtag.js requires pushing the native `arguments` object; plain rest Arrays are silently ignored.
+  function gtag(..._args: unknown[]) {
+    void _args;
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments);
+  }
   window.gtag = gtag;
 
   const script = document.createElement("script");
@@ -63,9 +66,11 @@ export function loadAnalytics() {
 
   gtag("js", new Date());
   gtag("config", GA4_MEASUREMENT_ID, { anonymize_ip: true, send_page_view: false });
+  return true;
 }
 
-/** Loads Analytics if (and only if) the visitor previously accepted. */
-export function loadAnalyticsIfConsented() {
-  if (readConsent() === "granted") loadAnalytics();
+/** Loads Analytics if (and only if) the visitor previously accepted. Returns true if newly injected. */
+export function loadAnalyticsIfConsented(): boolean {
+  if (readConsent() === "granted") return loadAnalytics();
+  return false;
 }
