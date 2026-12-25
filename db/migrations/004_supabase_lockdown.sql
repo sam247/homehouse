@@ -1,7 +1,6 @@
 -- Supabase publishes every table in the public schema through its Data API.
--- The site only talks to Postgres directly from the server (as the table owner,
--- which bypasses RLS), so close the API off: these tables hold guest contact
--- details and admin sessions. No policies are defined on purpose.
+-- The site only talks to Postgres directly from the server, so close the API
+-- off: these tables hold guest contact details and admin sessions.
 ALTER TABLE schema_migrations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE availability_blocks ENABLE ROW LEVEL SECURITY;

@@ -24,6 +24,8 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 Journal posts, availability and booking requests live in a Supabase Postgres database, reached only from the server through `DATABASE_URL`. Use the **transaction pooler** connection string (port 6543) from the project's Connect dialog.
 
+The website signs in as `homehouse_app`, which can only read and write the site's tables. Migrations need the project's `postgres` login:
+
 ```bash
 DATABASE_URL=... npm run db:migrate
 ```
