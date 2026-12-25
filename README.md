@@ -20,6 +20,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Database (Supabase)
+
+Journal posts, availability and booking requests live in a Supabase Postgres database, reached only from the server through `DATABASE_URL`. Use the **transaction pooler** connection string (port 6543) from the project's Connect dialog.
+
+```bash
+DATABASE_URL=... npm run db:migrate
+```
+
+To bring the content over from the old Neon database, run this once after migrating:
+
+```bash
+OLD_DATABASE_URL=... DATABASE_URL=... npm run db:copy
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

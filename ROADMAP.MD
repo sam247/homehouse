@@ -34,7 +34,7 @@
 - [ ] Visual parity check against `LOVABLE_BUILD/`
 - [ ] Delete `LOVABLE_BUILD/` after parity approval
 
-## Content & Availability (Custom Studio + Neon)
+## Content & Availability (Custom Studio + Supabase)
 
 - [x] Add blog content files and public routes: `/blog`, `/blog/[slug]`
 - [x] Add availability blocks file + public API endpoint: `/api/availability`
@@ -65,8 +65,9 @@
 - [x] Use left-sidebar studio layout for availability blocks (blocks sidebar + large calendar)
 - [x] Extend Playwright system tests for enquiry submit + booking admin protection
 - [x] Restrict /amanda admin access to amandahummingbird@gmail.com only
-- [ ] Migrate existing markdown posts/blocks into Neon
+- [ ] Migrate existing markdown posts/blocks into Supabase
 - [x] Remove TinaCMS + TinaCloud build tooling
+- [x] Replace Neon with Supabase Postgres (driver, migrations, API lockdown, data copy script)
 
 ## SEO Foundation
 

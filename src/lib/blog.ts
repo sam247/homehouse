@@ -131,18 +131,27 @@ async function getAllMarkdownPosts(): Promise<BlogPost[]> {
   return posts.filter((post): post is BlogPost => Boolean(post));
 }
 
+type PostRow = {
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  cover_image_url: string | null;
+  body_html: string | null;
+  published_at: Date | null;
+};
+
 async function getAllDbPosts(): Promise<BlogPost[]> {
   const db = getDb();
   if (!db) return [];
 
-  let rows: unknown[];
+  let rows: PostRow[];
   try {
-    rows = (await db`
+    rows = await db<PostRow[]>`
       SELECT slug, title, excerpt, cover_image_url, body_html, published_at
       FROM posts
       WHERE published = true
       ORDER BY published_at DESC NULLS LAST, updated_at DESC
-    `) as unknown[];
+    `;
   } catch (error) {
     // A database hiccup should degrade to the markdown guides, not take the
     // blog (or a build) down with it.
@@ -150,7 +159,7 @@ async function getAllDbPosts(): Promise<BlogPost[]> {
     return [];
   }
 
-  return (rows as any[]).map((r) => ({
+  return rows.map((r) => ({
     slug: r.slug,
     title: r.title,
     excerpt: r.excerpt ?? undefined,
@@ -165,7 +174,7 @@ async function getAllDbPosts(): Promise<BlogPost[]> {
 export async function getAllPosts(): Promise<BlogPost[]> {
   const [dbPosts, markdownPosts] = await Promise.all([getAllDbPosts(), getAllMarkdownPosts()]);
 
-  // Neon/admin posts win on slug collisions; markdown fills gaps (SEO support cluster).
+  // Database/admin posts win on slug collisions; markdown fills gaps (SEO support cluster).
   const bySlug = new Map<string, BlogPost>();
   for (const post of markdownPosts) bySlug.set(post.slug, post);
   for (const post of dbPosts) bySlug.set(post.slug, post);
@@ -222,13 +231,13 @@ export async function getPostBySlug(slug: string): Promise<BlogPost> {
   const db = getDb();
   if (db) {
     try {
-      const rows = await db`
+      const rows = await db<PostRow[]>`
         SELECT slug, title, excerpt, cover_image_url, body_html, published_at
         FROM posts
         WHERE slug = ${slug} AND published = true
         LIMIT 1
       `;
-      const r = (rows as any[])[0];
+      const r = rows[0];
       if (r) {
         return {
           slug: r.slug,

@@ -26,7 +26,7 @@ export default async function SentPage({
         )}
         {error === "db-migrate" && (
           <p className="mt-4 text-foreground/75 font-light leading-relaxed">
-            The database is reachable, but tables haven’t been created yet. Run <span className="text-foreground">npm run db:migrate</span> against your Neon DATABASE_URL.
+            The database is reachable, but tables haven’t been created yet. Run <span className="text-foreground">npm run db:migrate</span> against your Supabase DATABASE_URL.
           </p>
         )}
         {error === "db-write" && (

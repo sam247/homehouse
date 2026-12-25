@@ -1,23 +1,41 @@
-import { neon } from "@neondatabase/serverless";
+import postgres from "postgres";
 
-let cached: ReturnType<typeof neon> | null = null;
+type Db = ReturnType<typeof createDb>;
+
+// Kept on globalThis so dev hot reloads reuse the pool instead of leaking connections.
+const globalForDb = globalThis as unknown as { homehouseDb?: Db };
+
+function createDb(raw: string) {
+  const url = new URL(raw);
+  // Prisma-only hint that Supabase adds to some copied strings; Postgres rejects it.
+  url.searchParams.delete("pgbouncer");
+  const isLocal = ["localhost", "127.0.0.1"].includes(url.hostname);
+
+  return postgres(url.toString(), {
+    ssl: isLocal ? false : "require",
+    // Supabase's transaction pooler (port 6543) doesn't keep session state, and
+    // versions before 2.10 hang on pipelined queries.
+    prepare: false,
+    max_pipeline: 1,
+    fetch_types: false,
+    max: 5,
+    idle_timeout: 20,
+    connect_timeout: 10,
+    query_timeout: 15,
+  });
+}
 
 export function getDb() {
-  const raw = process.env.DATABASE_URL;
-  if (!raw) return null;
-  const trimmed = raw.trim();
-  const url =
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-      ? trimmed.slice(1, -1)
-      : trimmed;
+  const url = process.env.DATABASE_URL?.trim().replace(/^(["'])(.*)\1$/, "$2");
+  if (!url) return null;
 
-  if (!cached) {
+  if (!globalForDb.homehouseDb) {
     try {
-      cached = neon(url);
+      globalForDb.homehouseDb = createDb(url);
     } catch {
+      console.error("db: DATABASE_URL is not a valid connection string");
       return null;
     }
   }
-  return cached;
+  return globalForDb.homehouseDb;
 }
