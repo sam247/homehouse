@@ -36,6 +36,10 @@ To bring the content over from the old Neon database, run this once after migrat
 OLD_DATABASE_URL=... DATABASE_URL=... npm run db:copy
 ```
 
+## Taking the site offline
+
+Set `SITE_OFFLINE=1` for Production in Vercel and redeploy: every page, the API and the studio return a 503 holding page. Remove it and redeploy to bring the site back.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
